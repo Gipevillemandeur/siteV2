@@ -21,7 +21,6 @@ export default function MentionsLegalesPage() {
     }
     fetchSettings();
   }, []);
-console.log(settings);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">

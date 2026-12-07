@@ -41,17 +41,22 @@ export default function ContactPage() {
     e.preventDefault();
     setStatus('loading');
 
-    const response = await fetch('https://formspree.io/f/meelobrp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const response = await fetch('https://formspree.io/f/meelobrp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    if (response.ok) {
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setStatus('idle'), 4000);
-    } else {
+      if (response.ok) {
+        setStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 4000);
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      // Pas de connexion internet, ou Formspree injoignable : on n'attend pas indéfiniment.
       setStatus('error');
     }
   };
