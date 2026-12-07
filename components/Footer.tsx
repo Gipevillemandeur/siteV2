@@ -98,7 +98,7 @@ export default function Footer() {
         <div className="border-t border-white/20 pt-4 text-center text-sm space-y-2">
           <p>&copy; {currentYear} GIPE Villemandeur - Tous droits réservés</p>
 
-          <div className="flex justify-center gap-4 text-xs">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
             <Link href="/mentions-legales" className="hover:text-gold transition">
               Mentions légales
             </Link>
@@ -106,7 +106,17 @@ export default function Footer() {
             <Link href="/confidentialite" className="hover:text-gold transition">
               Politique de confidentialité
             </Link>
-           </div>
+            <span>|</span>
+            {/* Accès au dashboard du bureau (protégé par connexion), dans un nouvel onglet */}
+            <a
+              href="https://admin.gipevillemandeur.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold transition"
+            >
+              Espace bureau
+            </a>
+          </div>
         </div>
 
       </div>
